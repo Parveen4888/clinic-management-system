@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users - Clinic Management</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f9; margin: 0; padding: 30px; }
+        .box { max-width: 1120px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; flex-wrap: wrap; }
+        .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+        .nav a { text-decoration: none; padding: 7px 13px; border-radius: 5px; font-size: 14px; color: #fff; background: #4b5563; }
+        .nav a.patients { background: #2563eb; }
+        .nav a.doctors { background: #0f766e; }
+        .nav a.appointments { background: #16a34a; }
+        .nav a.records { background: #0284c7; }
+        .nav a.prescriptions { background: #7c3aed; }
+        .nav a.billing { background: #0d9488; }
+        .nav a.logout { background: #dc2626; }
+        .form-box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 18px; border-radius: 6px; margin-top: 18px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        label { display: block; font-size: 13px; color: #374151; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+        button { margin-top: 14px; padding: 9px 18px; background: #334155; color: #fff; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; }
+        button:hover { background: #1e293b; }
+        .btn-del { margin-top: 0; padding: 5px 10px; background: #dc2626; font-size: 12px; }
+        .btn-del:hover { background: #b91c1c; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+        th { background: #eff6ff; color: #1e3a8a; }
+        .msg { margin-top: 12px; padding: 9px 12px; border-radius: 5px; font-size: 13px; }
+        .success { background: #dcfce7; color: #166534; }
+        .error { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="top">
+            <div>
+                <h2>Users Management</h2>
+                <span>Logged in as: <strong>{{ username }}</strong> ({{ role }})</span>
+            </div>
+            <div class="nav">
+                <a href="/dashboard">Dashboard</a>
+                <a class="patients" href="/patients">Patients</a>
+                <a class="doctors" href="/doctors">Doctors</a>
+                <a class="appointments" href="/appointments">Appointments</a>
+                <a class="records" href="/medical-records">Medical Records</a>
+                <a class="prescriptions" href="/prescriptions">Prescriptions</a>
+                <a class="billing" href="/billing">Billing</a>
+                <a class="logout" href="/logout">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, msg in messages %}
+                    <div class="msg {% if category == 'error' %}error{% else %}success{% endif %}">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="form-box">
+            <h3>Add New User</h3>
+            <form method="POST" action="/users">
+                <input type="hidden" name="action" value="add_user">
+                <div class="grid">
+                    <div>
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="e.g. staff_amit" required>
+                    </div>
+                    <div>
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    <div>
+                        <label for="role">Role</label>
+                        <select id="role" name="role" required>
+                            <option value="doctor">doctor</option>
+                            <option value="staff">staff</option>
+                            <option value="admin">admin</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit">Add User</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>User ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td>{{ u[0] }}</td>
+                    <td>{{ u[1] }}</td>
+                    <td>{{ u[2] }}</td>
+                    <td>
+                        {% if u[1] != username %}
+                        <form method="POST" action="/users" style="display:inline;">
+                            <input type="hidden" name="action" value="delete_user">
+                            <input type="hidden" name="user_id" value="{{ u[0] }}">
+                            <button type="submit" class="btn-del">Delete</button>
+                        </form>
+                        {% else %}
+                        <span>Current User</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
