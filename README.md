@@ -30,3 +30,7 @@ The Power BI report (`clinic_management_dashboard.pbix`) provides:
 - **KPI Cards:** `Total Patients`, `Total Doctors`, `Total Appointments`, `Total Revenue`
 - **Visuals:** `Appointments by Doctor`, `Appointments by Status`, `Revenue by Payment Status`, `Prescriptions by Medicine`, `Daily Revenue Trend`
 - **Interactive Filtering:** Status tile slicer (`booked`, `cancelled`, `completed`) with cross-filtering across visuals.
+
+## Dashboard Preview
+
+![Dashboard Preview](dashboard_preview.png)
