@@ -35,4 +35,22 @@ The Power BI report (`clinic_management_dashboard.pbix`) provides:
 
 ![Dashboard Preview](dashboard_preview.png)
 
+## System Design & Diagrams
+
+### System Architecture
+![System Architecture](system_architecture.png)
+
+### Database ER Diagram
+![ER Diagram](er_diagram.png)
+
+### Clinic Workflow Flowchart
+![Workflow Flowchart](workflow_flowchart.png)
+
+---
+
+## Project Resources & Downloads
+- **GitHub Repository:** [Clinic & Patient Management System](https://github.com/Parveen4888/clinic-management-system)
+- **Editable Architecture & Diagrams:** [View / Download clinic_management_diagram.drawio](https://drive.google.com/file/d/1CiI7U8TvmKmjrq_-KL4UeBoun2QVX7HD/view?usp=sharing)
+- **Power BI Dashboard File:** [Download clinic_management_dashboard.pbix](clinic_management_dashboard.pbix)
+
 
