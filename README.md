@@ -1,39 +1,44 @@
-# Cloud-Based Clinic & Patient Management System
+# Clinic & Patient Management System
 
-A full-stack **Cloud-Based Clinic & Patient Management System** built with **Python (Flask)** and **PostgreSQL**, paired with an interactive **Power BI** analytics dashboard to streamline clinic operations, patient records, appointments, prescriptions, and billing.
+A full-stack web application and analytics solution designed to streamline daily clinic operations, patient records, appointment scheduling, prescriptions, billing, and healthcare performance monitoring. Built with **Python (Flask)**, **PostgreSQL**, **HTML/CSS/JavaScript**, and **Power BI**.
+
+---
 
 ## Key Features
-- **Patient & Doctor Management:** Manage patient registrations, doctor profiles, and appointment scheduling (`booked`, `cancelled`, `completed`).
-- **EMR & Prescriptions:** Maintain medical records and prescription details efficiently.
-- **Billing & Revenue Tracking:** Track billing transactions, payment status, and daily/total revenue.
-- **Interactive Analytics Dashboard (Power BI):** Monitor key metrics (`Total Patients`, `Total Doctors`, `Total Appointments`, `Total Revenue`), appointments by doctor/status, prescriptions by medicine, and daily revenue trends.
+- **Authentication & Role Access (`users`):** Secure user login and role-based workflows for clinic staff, doctors, and administrators.
+- **Patient & Doctor Management (`patients`, `doctors`):** Maintain detailed patient profiles, medical histories, doctor specializations, and availability.
+- **Appointment Scheduling (`appointments`):** Book, track, and manage patient appointments (`booked`, `completed`, `cancelled`).
+- **Clinical Records & Prescriptions (`medical_records`, `prescriptions`):** Record visit notes, diagnoses, and prescribed medicines cleanly.
+- **Billing & Revenue Tracking (`billing`):** Manage consultation charges, payment statuses (`paid`, pending, etc.), and daily revenue trends.
+- **Interactive Analytics (`Power BI`):** Visualize key metrics such as Total Patients, Total Doctors, Total Appointments, Total Revenue, Appointments by Doctor/Status, Prescriptions by Medicine, and Daily Revenue Trends.
 
-## Tech Stack & Tools
-- **Frontend:** HTML, CSS, JavaScript, Bootstrap
+---
+
+## Tech Stack
 - **Backend:** Python, Flask
-- **Database:** PostgreSQL
-- **BI & Visualization:** Power BI Desktop
-- **Development & Design Tools:** VS Code, Git, GitHub, Draw.io
+- **Database:** PostgreSQL (`users`, `patients`, `doctors`, `appointments`, `medical_records`, `prescriptions`, `billing`)
+- **Frontend:** HTML, CSS, JavaScript
+- **Data Visualization & BI:** Microsoft Power BI Desktop (`.pbix`)
+- **Diagramming & Modeling:** draw.io (`.drawio`, PNG exports)
+- **Version Control:** Git & GitHub
 
-## Database Schema Overview
-Core tables supporting the application and analytics model:
-- `users`
-- `patients`
-- `doctors`
-- `appointments`
-- `medical_records`
-- `prescriptions`
-- `billing`
+---
 
-## Power BI Dashboard
-The Power BI report (`clinic_management_dashboard.pbix`) provides:
-- **KPI Cards:** `Total Patients`, `Total Doctors`, `Total Appointments`, `Total Revenue`
-- **Visuals:** `Appointments by Doctor`, `Appointments by Status`, `Revenue by Payment Status`, `Prescriptions by Medicine`, `Daily Revenue Trend`
-- **Interactive Filtering:** Status tile slicer (`booked`, `cancelled`, `completed`) with cross-filtering across visuals.
+## Database Schema (Core Entities)
+- `users` — System login credentials and user roles
+- `patients` — Patient demographics and contact/medical details
+- `doctors` — Doctor profiles, departments, and consultation info
+- `appointments` — Appointment scheduling, timings, and status tracking
+- `medical_records` — Clinical observations, symptoms, and diagnoses
+- `prescriptions` — Medication details linked to consultations/patients
+- `billing` — Invoices, amounts, and payment status records
+
+---
 
 ## Dashboard Preview
-
 ![Dashboard Preview](dashboard_preview.png)
+
+---
 
 ## System Design & Diagrams
 
@@ -50,7 +55,8 @@ The Power BI report (`clinic_management_dashboard.pbix`) provides:
 
 ## Project Resources & Downloads
 - **GitHub Repository:** [Clinic & Patient Management System](https://github.com/Parveen4888/clinic-management-system)
-- **Editable Architecture & Diagrams:** [View / Download clinic_management_diagrams.drawio](https://drive.google.com/file/d/1CiI7U8TvmKmjrq_-KL4UeBoun2QVX7HD/view?usp=sharing)
-- **Power BI Dashboard File:** [Download clinic_management_dashboard.pbix](clinic_management_dashboard.pbix)
+- **Power BI Dashboard File:** [Download clinic_management_dashboard.pbix](https://github.com/Parveen4888/clinic-management-system/raw/main/clinic_management_dashboard.pbix)
+- **Editable Architecture & Diagrams (GitHub):** [Download clinic_management_diagrams.drawio](https://github.com/Parveen4888/clinic-management-system/raw/main/clinic_management_diagrams.drawio)
+- **Editable Architecture & Diagrams (Google Drive):** [View / Open in draw.io](https://drive.google.com/file/d/1CiI7U8TvmKmjrq_-KL4UeBoun2QVX7HD/view?usp=sharing)
 
 
